@@ -1,0 +1,52 @@
+{
+  "name": "dongnae-gu-heritage-kiosk-electron",
+  "version": "1.0.2",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron .",
+    "build": "electron-builder",
+    "build_win": "electron-builder --win",
+    "build_mac": "electron-builder --mac"
+  },
+  "keywords": [],
+  "author": "INDM",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.electron.dongnae-gu-heritage-kiosk-electon",
+    "productName": "dongnae-gu-heritage-kiosk",
+    "copyright": "Copyright © 2025 INDM",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*"],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": ["dmg", "zip"],
+      "icon": "./logo.icns"
+    },
+    "win": {
+      "target": [{
+          "target": "nsis",
+          "arch": [ "x64" ]
+      }],
+      "icon": "./logo.ico"
+    },
+    "nsis": {
+        "oneClick": false,
+        "allowToChangeInstallationDirectory": true,
+        "createDesktopShortcut": true,
+        "runAfterFinish": false
+      }
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
